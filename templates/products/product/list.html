@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Products - Ecommerce Store{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="category-sidebar">
+            <h3><i class="bi bi-list-ul"></i> Categories</h3>
+            <ul class="category-list">
+                <li class="category-item {% if not category %}active{% endif %}">
+                    <a href="{% url 'products:product_list' %}" class="category-link">
+                        <i class="bi bi-grid"></i> All Products
+                    </a>
+                </li>
+                {% for cat in categories %}
+                    <li class="category-item {% if category == cat %}active{% endif %}">
+                        <a href="{{ cat.get_absolute_url }}" class="category-link">
+                            <i class="bi bi-tag-fill"></i> {{ cat.name }}
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-9">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="page-title">
+                <i class="bi bi-bag-fill"></i> 
+                {% if category %}{{ category.name }}{% else %}All Products{% endif %}
+            </h2>
+            <div class="text-muted">
+                <i class="bi bi-info-circle"></i> 
+                {{ products|length }} product{{ products|length|pluralize }} available
+            </div>
+        </div>
+        {% if products %}
+            <div class="product-grid">
+                {% for product in products %}
+                    <div class="product-card-wrapper">
+                        <a href="{{ product.get_absolute_url }}" class="product-card">
+                            <div class="product-image-container">
+                                <img src="{% if product.image %}{{ product.image.url }}{% else %}{% static 'images/placeholder.png' %}{% endif %}" 
+                                     alt="{{ product.name }}" 
+                                     class="product-image">
+                                {% if product.stock == 0 %}
+                                    <span class="badge-stock badge-stock-out">Out of Stock</span>
+                                {% elif product.stock < 10 %}
+                                    <span class="badge-stock badge-stock-low">Only {{ product.stock }} left</span>
+                                {% endif %}
+                            </div>
+                            <div class="product-info">
+                                <h6 class="product-name">
+                                    <i class="bi bi-box"></i> {{ product.name }}
+                                </h6>
+                                {% if product.description %}
+                                    <p class="product-description">{{ product.description|truncatewords:12 }}</p>
+                                {% endif %}
+                                <div class="product-footer">
+                                    <div class="product-price">
+                                        <i class="bi bi-currency-rupee"></i>{{ product.price }}
+                                    </div>
+                                    <div class="product-rating">
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <span>4.5</span>
+                                    </div>
+                                </div>
+                                <div class="product-actions">
+                                    <span class="btn-view-details">
+                                        <i class="bi bi-eye"></i> View Details
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-state-icon">
+                    <i class="bi bi-inbox"></i>
+                </div>
+                <h3>No products available</h3>
+                <p class="text-muted">We couldn't find any products in this category.</p>
+                <a href="{% url 'products:product_list' %}" class="btn-flipkart btn-flipkart-primary mt-3">
+                    <i class="bi bi-arrow-left"></i> Browse All Products
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

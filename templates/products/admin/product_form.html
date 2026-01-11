@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}{% if object %}Edit{% else %}Create{% endif %} Product - Admin{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <h2 class="page-title mb-4">
+        <i class="bi bi-{% if object %}pencil{% else %}plus-circle{% endif %}"></i> 
+        {% if object %}Edit{% else %}Create{% endif %} Product
+    </h2>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="id_category" class="form-label">
+                    <i class="bi bi-tag"></i> Category
+                </label>
+                {{ form.category }}
+            </div>
+            <div class="col-md-6">
+                <label for="id_name" class="form-label">
+                    <i class="bi bi-box"></i> Product Name
+                </label>
+                {{ form.name }}
+            </div>
+            <div class="col-md-6">
+                <label for="id_slug" class="form-label">
+                    <i class="bi bi-link"></i> Slug
+                </label>
+                {{ form.slug }}
+                <small class="form-text text-muted">URL-friendly version of the name</small>
+            </div>
+            <div class="col-md-6">
+                <label for="id_price" class="form-label">
+                    <i class="bi bi-currency-rupee"></i> Price
+                </label>
+                {{ form.price }}
+            </div>
+            <div class="col-md-6">
+                <label for="id_stock" class="form-label">
+                    <i class="bi bi-box-seam"></i> Stock
+                </label>
+                {{ form.stock }}
+            </div>
+            <div class="col-md-6">
+                <label for="id_image" class="form-label">
+                    <i class="bi bi-image"></i> Product Image
+                </label>
+                {{ form.image }}
+                {% if object and object.image %}
+                    <div class="mt-2">
+                        <img src="{{ object.image.url }}" alt="{{ object.name }}" style="max-width: 200px; border-radius: 8px;">
+                    </div>
+                {% endif %}
+            </div>
+            <div class="col-12">
+                <label for="id_description" class="form-label">
+                    <i class="bi bi-file-text"></i> Description
+                </label>
+                {{ form.description }}
+            </div>
+            <div class="col-md-6">
+                <div class="form-check mt-4">
+                    {{ form.available }}
+                    <label class="form-check-label" for="id_available">
+                        <i class="bi bi-check-circle"></i> Available
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4">
+            <button type="submit" class="btn-flipkart btn-flipkart-primary">
+                <i class="bi bi-check-circle"></i> Save Product
+            </button>
+            <a href="{% url 'products:admin_product_list' %}" class="btn btn-secondary ms-2">
+                <i class="bi bi-arrow-left"></i> Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

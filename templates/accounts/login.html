@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Ecommerce Store{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <i class="bi bi-person-circle" style="font-size: 64px; color: #2874f0;"></i>
+        </div>
+        <h2 class="text-center mb-4" style="font-weight: 600; color: #212121;">
+            <i class="bi bi-box-arrow-in-right"></i> Login
+        </h2>
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="username" class="form-label">
+                    <i class="bi bi-person"></i> Username
+                </label>
+                <input type="text" class="form-control form-control-lg" id="username" name="username" required 
+                       placeholder="Enter your username">
+            </div>
+            <div class="mb-4">
+                <label for="password" class="form-label">
+                    <i class="bi bi-lock"></i> Password
+                </label>
+                <input type="password" class="form-control form-control-lg" id="password" name="password" required 
+                       placeholder="Enter your password">
+            </div>
+            <button type="submit" class="btn-flipkart btn-flipkart-primary w-100 py-3">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </button>
+        </form>
+        <p class="text-center mt-4" style="color: #878787;">
+            Don't have an account? 
+            <a href="{% url 'accounts:register' %}" style="color: #2874f0; text-decoration: none; font-weight: 500;">
+                <i class="bi bi-person-plus"></i> Register here
+            </a>
+        </p>
+    </div>
+</div>
+{% endblock %}

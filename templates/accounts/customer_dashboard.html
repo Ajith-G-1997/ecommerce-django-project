@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard - Ecommerce Store{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="page-title">
+            <i class="bi bi-speedometer2"></i> Customer Dashboard
+        </h2>
+        <span class="text-muted">Welcome, {{ user.username }}!</span>
+    </div>
+    
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <div class="dashboard-icon bg-primary">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <h3>{{ total_orders }}</h3>
+                <p class="text-muted">Total Orders</p>
+                <a href="{% url 'orders:order_list' %}" class="btn btn-sm btn-outline-primary">
+                    View All <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <div class="dashboard-icon bg-warning">
+                    <i class="bi bi-cart3"></i>
+                </div>
+                <h3>{{ cart_items_count }}</h3>
+                <p class="text-muted">Items in Cart</p>
+                <a href="{% url 'cart:cart_detail' %}" class="btn btn-sm btn-outline-warning">
+                    View Cart <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="dashboard-card">
+                <div class="dashboard-icon bg-success">
+                    <i class="bi bi-bag-check"></i>
+                </div>
+                <h3>{{ recent_orders|length }}</h3>
+                <p class="text-muted">Recent Orders</p>
+                <a href="{% url 'products:product_list' %}" class="btn btn-sm btn-outline-success">
+                    Shop Now <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="dashboard-card">
+                <h4 class="mb-4">
+                    <i class="bi bi-clock-history"></i> Recent Orders
+                </h4>
+                {% if recent_orders %}
+                    <div class="table-responsive">
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Date</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for order in recent_orders %}
+                                    <tr>
+                                        <td><strong>#{{ order.id }}</strong></td>
+                                        <td>{{ order.created|date:"M d, Y" }}</td>
+                                        <td><i class="bi bi-currency-rupee"></i>{{ order.get_total_cost }}</td>
+                                        <td>
+                                            <span class="badge status-badge status-{{ order.status }}">
+                                                {{ order.get_status_display }}
+                                            </span>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <a href="{% url 'orders:order_list' %}" class="btn btn-primary mt-3">
+                        View All Orders <i class="bi bi-arrow-right"></i>
+                    </a>
+                {% else %}
+                    <p class="text-muted">No orders yet. <a href="{% url 'products:product_list' %}">Start shopping!</a></p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-lg-4">
+            <div class="dashboard-card">
+                <h4 class="mb-4">
+                    <i class="bi bi-lightning-charge"></i> Quick Actions
+                </h4>
+                <div class="d-grid gap-2">
+                    <a href="{% url 'products:product_list' %}" class="btn btn-primary">
+                        <i class="bi bi-shop"></i> Browse Products
+                    </a>
+                    <a href="{% url 'cart:cart_detail' %}" class="btn btn-warning">
+                        <i class="bi bi-cart3"></i> View Cart
+                    </a>
+                    <a href="{% url 'orders:order_list' %}" class="btn btn-info">
+                        <i class="bi bi-box-seam"></i> My Orders
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

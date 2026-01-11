@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Checkout - Ecommerce Store{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <h2 class="page-title mb-4">
+        <i class="bi bi-bag-check"></i> Checkout
+    </h2>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="checkout-form-card">
+                <h3 class="checkout-section-title">
+                    <i class="bi bi-geo-alt"></i> Shipping Information
+                </h3>
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="first_name" class="form-label">
+                                <i class="bi bi-person"></i> First Name
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="first_name" name="first_name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="last_name" class="form-label">
+                                <i class="bi bi-person"></i> Last Name
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="last_name" name="last_name" required>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">
+                            <i class="bi bi-envelope"></i> Email
+                        </label>
+                        <input type="email" class="form-control form-control-lg" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="address" class="form-label">
+                            <i class="bi bi-house"></i> Address
+                        </label>
+                        <textarea class="form-control form-control-lg" id="address" name="address" rows="3" required></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="postal_code" class="form-label">
+                                <i class="bi bi-postcode"></i> Postal Code
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="postal_code" name="postal_code" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="city" class="form-label">
+                                <i class="bi bi-building"></i> City
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="city" name="city" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-flipkart btn-flipkart-orange w-100 py-3 mt-3">
+                        <i class="bi bi-check-circle"></i> Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+        <div class="col-lg-5">
+            <div class="order-summary-card">
+                <h3 class="checkout-section-title">
+                    <i class="bi bi-receipt"></i> Order Summary
+                </h3>
+                {% if cart.items.all %}
+                    <div class="order-items-list">
+                        {% for item in cart.items.all %}
+                            <div class="order-item">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <strong>{{ item.product.name }}</strong>
+                                        <div class="text-muted small">
+                                            <i class="bi bi-123"></i> Quantity: {{ item.quantity }}
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <strong><i class="bi bi-currency-rupee"></i>{{ item.get_total_price }}</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <div class="cart-total mt-4">
+                        <div class="cart-total-row total">
+                            <span><i class="bi bi-calculator"></i> Total:</span>
+                            <span><i class="bi bi-currency-rupee"></i>{{ cart.get_total_price }}</span>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
